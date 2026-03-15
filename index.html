@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mehboob Imtiaz — Software Engineer</title>
+<meta name="description" content="Mehboob Imtiaz — CS undergrad specializing in Data Science, ML, and full-stack development."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080808;--bg2:#101010;--bg3:#161616;
+  --border:rgba(255,255,255,0.07);--text:#ede8df;
+  --muted:#7a7570;--subtle:#3a3632;
+  --gold:#c9a96e;--gold2:#e8d0a0;--teal:#5fbfbf;
+  --ff-display:'Cormorant Garamond',Georgia,serif;
+  --ff-body:'Outfit',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--ff-body);font-weight:300;line-height:1.75;font-size:16px;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--subtle);border-radius:2px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scrollPulse{0%,100%{opacity:0.3;transform:scaleY(0.7)}50%{opacity:1;transform:scaleY(1)}}
+.animate-1{animation:fadeUp 0.8s 0.15s ease both}
+.animate-2{animation:fadeUp 0.8s 0.3s ease both}
+.animate-3{animation:fadeUp 0.8s 0.48s ease both}
+.animate-4{animation:fadeUp 0.8s 0.62s ease both}
+.animate-5{animation:fadeUp 0.8s 1.1s ease both}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:1.3rem 4rem;transition:all .35s ease}
+nav.scrolled{background:rgba(8,8,8,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{color:var(--muted);font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:400;transition:color .2s}
+.nav-links a:hover{color:var(--gold2)}
+section{padding:clamp(4rem,8vw,7rem) clamp(1.5rem,6vw,5rem);position:relative}
+.section-num{font-family:var(--ff-display);font-size:6rem;font-weight:300;color:rgba(255,255,255,0.025);position:absolute;top:3rem;right:3rem;line-height:1;pointer-events:none;font-style:italic}
+.section-eyebrow{display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem}
+.eyebrow-line{width:28px;height:1px;background:var(--gold);display:block}
+.eyebrow-text{font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold)}
+.section-title{font-family:var(--ff-display);font-size:clamp(2rem,5vw,3.8rem);font-weight:300;color:var(--text);margin-bottom:3.5rem}
+.section-title em{font-style:italic;color:var(--gold)}
+.btn-gold{display:inline-flex;align-items:center;gap:0.5rem;padding:0.85rem 2rem;background:var(--gold);color:#080808;font-family:var(--ff-body);font-size:0.84rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;border:none;cursor:pointer;transition:background .2s,transform .15s}
+.btn-gold:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn-text{display:inline-flex;align-items:center;gap:0.5rem;color:var(--muted);font-size:0.84rem;letter-spacing:0.08em;text-transform:uppercase;transition:color .2s}
+.btn-text:hover{color:var(--text)}
+.skill-card{background:var(--bg2);padding:2rem;position:relative;overflow:hidden;border:1px solid var(--border);transition:background .25s}
+.skill-card:hover{background:var(--bg3)}
+.skill-card .top-bar{position:absolute;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--teal));transition:width .4s}
+.skill-card:hover .top-bar{width:100%}
+.skill-tag{font-size:0.7rem;padding:0.2rem 0.65rem;border:1px solid var(--subtle);color:var(--muted)}
+.project-row{display:grid;grid-template-columns:80px 1fr auto;align-items:start;gap:2rem;padding:2rem 0;border-bottom:1px solid var(--border);position:relative;transition:padding-left .3s ease;cursor:pointer}
+.project-row:hover{padding-left:1rem}
+.project-row .sweep{position:absolute;bottom:-1px;left:0;height:1px;width:0;background:var(--gold);transition:width .4s}
+.project-row:hover .sweep{width:100%}
+.project-num{font-family:var(--ff-display);font-size:3.2rem;font-weight:300;color:var(--subtle);font-style:italic;line-height:1;transition:color .3s}
+.project-row:hover .project-num{color:var(--gold)}
+.project-arrow{color:var(--subtle);transition:color .3s,transform .3s;align-self:center;font-size:1.2rem}
+.project-row:hover .project-arrow{color:var(--gold);transform:translate(3px,-3px)}
+.contact-input{width:100%;background:var(--bg3);border:1px solid var(--border);padding:0.8rem 1rem;color:var(--text);font-family:var(--ff-body);font-size:0.95rem;outline:none;transition:border-color .2s;font-weight:300}
+.contact-input:focus{border-color:rgba(201,169,110,0.5)}
+.contact-link{display:flex;align-items:center;gap:1rem;color:var(--muted);font-size:0.9rem;padding:1.2rem 1.5rem;border:1px solid var(--border);transition:color .2s,border-color .2s,background .2s}
+.contact-link:hover{color:var(--gold);border-color:rgba(201,169,110,0.3);background:var(--bg3)}
+footer{padding:2rem clamp(1.5rem,6vw,5rem);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-links a{font-size:0.78rem;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase;margin-left:1.5rem;transition:color .2s}
+.footer-links a:hover{color:var(--gold)}
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{gap:1.2rem}
+  .project-row{grid-template-columns:60px 1fr}
+  .project-arrow{display:none}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+function useReveal() {
+  useEffect(() => {
+    const els = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(el => obs.observe(el));
+    return () => obs.disconnect();
+  }, []);
+}
+
+function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const fn = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', fn);
+    return () => window.removeEventListener('scroll', fn);
+  }, []);
+  return (
+    <nav className={scrolled ? 'scrolled' : ''}>
+      <a href="#home" style={{fontFamily:'var(--ff-display)',fontSize:'1.35rem',fontWeight:400,letterSpacing:'0.05em'}}>
+        M<span style={{color:'var(--gold)',fontStyle:'italic'}}>.</span>Imtiaz
+      </a>
+      <ul className="nav-links">
+        {['About','Skills','Work','Contact'].map(l => (
+          <li key={l}><a href={`#${l.toLowerCase()}`}>{l}</a></li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+function Hero() {
+  return (
+    <section id="home" style={{minHeight:'100vh',display:'grid',placeItems:'center',padding:'clamp(5rem,8vw,8rem) clamp(1.5rem,6vw,5rem) 4rem',position:'relative',overflow:'hidden'}}>
+      <div style={{position:'absolute',width:500,height:500,borderRadius:'50%',background:'radial-gradient(circle,rgba(201,169,110,0.11) 0%,transparent 70%)',right:-80,top:'50%',transform:'translateY(-50%)',filter:'blur(60px)',pointerEvents:'none'}}/>
+      <div style={{position:'absolute',width:280,height:280,borderRadius:'50%',background:'radial-gradient(circle,rgba(95,191,191,0.07) 0%,transparent 70%)',left:'5%',bottom:'12%',filter:'blur(50px)',pointerEvents:'none'}}/>
+      <div style={{maxWidth:880,width:'100%',position:'relative'}}>
+        <div className="animate-1" style={{display:'flex',alignItems:'center',gap:'1rem',marginBottom:'2.5rem'}}>
+          <span style={{width:40,height:1,background:'var(--gold)',display:'block'}}/>
+          <span style={{fontSize:'0.74rem',letterSpacing:'0.2em',textTransform:'uppercase',color:'var(--gold)',fontWeight:400}}>Available for new opportunities</span>
+        </div>
+        <h1 className="animate-2" style={{fontFamily:'var(--ff-display)',fontSize:'clamp(3.2rem,9vw,7.5rem)',fontWeight:300,lineHeight:1.05,color:'var(--text)',marginBottom:'2rem'}}>
+          Mehboob<br/>
+          <em style={{fontStyle:'italic',color:'var(--gold)',fontWeight:300}}>Imtiaz</em><br/>
+          <span style={{WebkitTextStroke:'1px rgba(237,232,223,0.25)',color:'transparent'}}>Software Eng.</span>
+        </h1>
+        <p className="animate-3" style={{maxWidth:480,color:'var(--muted)',fontSize:'1.02rem',lineHeight:1.85,marginBottom:'3rem',fontWeight:300}}>
+          CS undergrad specializing in Data Science — building real-world systems with Python, Go, React, and machine learning. Passionate about solving problems that actually matter.
+        </p>
+        <div className="animate-4" style={{display:'flex',gap:'1.2rem',flexWrap:'wrap',alignItems:'center'}}>
+          <a href="#work" className="btn-gold">View My Work →</a>
+          <a href="#contact" className="btn-text">Get in Touch →</a>
+        </div>
+      </div>
+      <div className="animate-5" style={{position:'absolute',bottom:'2.5rem',left:'50%',transform:'translateX(-50%)',display:'flex',flexDirection:'column',alignItems:'center',gap:'0.5rem'}}>
+        <span style={{fontSize:'0.68rem',letterSpacing:'0.18em',textTransform:'uppercase',color:'var(--subtle)'}}>Scroll</span>
+        <div style={{width:1,height:48,background:'linear-gradient(to bottom,var(--gold),transparent)',animation:'scrollPulse 2s ease-in-out infinite'}}/>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  useReveal();
+  return (
+    <section id="about" style={{background:'var(--bg2)'}}>
+      <span className="section-num">01</span>
+      <div className="reveal">
+        <div className="section-eyebrow"><span className="eyebrow-line"/><span className="eyebrow-text">About Me</span></div>
+        <h2 className="section-title">A little about <em>who I am</em></h2>
+      </div>
+      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',gap:'clamp(2rem,5vw,5rem)',alignItems:'start'}}>
+        <div className="reveal">
+          <div style={{aspectRatio:'3/4',maxWidth:340,background:'var(--bg3)',border:'1px solid var(--border)',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'center',gap:'1rem',position:'relative',overflow:'hidden'}}>
+            <div style={{width:88,height:88,borderRadius:'50%',background:'conic-gradient(from 180deg,var(--gold),var(--teal),var(--gold))',display:'flex',alignItems:'center',justifyContent:'center',fontFamily:'var(--ff-display)',fontSize:'2rem',color:'#080808',fontWeight:600}}>MI</div>
+            <span style={{fontSize:'0.72rem',letterSpacing:'0.14em',color:'var(--subtle)',textTransform:'uppercase'}}>Your photo here</span>
+            <div style={{position:'absolute',bottom:0,left:0,right:0,height:3,background:'linear-gradient(90deg,var(--gold),var(--teal),transparent)'}}/>
+          </div>
+        </div>
+        <div className="reveal">
+          <p style={{color:'var(--muted)',marginBottom:'1.2rem',fontWeight:300}}>Hi — I'm <strong style={{color:'var(--text)',fontWeight:500}}>Mehboob Imtiaz</strong>, a Computer Science (Data Science) undergrad at G.L. Bajaj Institute of Technology and Management, Greater Noida, graduating in 2026.</p>
+          <p style={{color:'var(--muted)',marginBottom:'1.2rem',fontWeight:300}}>I build things that work in the real world — from offline emergency communication systems to machine learning pipelines. My stack spans Python, Go, React, Flask, and FastAPI.</p>
+          <p style={{color:'var(--muted)',marginBottom:'1.2rem',fontWeight:300}}>I competed in the Amazon ML Challenge 2025 alongside 6,500+ teams and hold AWS certifications in Cloud Foundations &amp; Cloud Architecting.</p>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'1rem',margin:'2.5rem 0',borderTop:'1px solid var(--border)',borderBottom:'1px solid var(--border)',padding:'2rem 0'}}>
+            {[['3+','Projects built'],['4','Certifications'],['6.5k+','Teams competed']].map(([n,l]) => (
+              <div key={l}>
+                <div style={{fontFamily:'var(--ff-display)',fontSize:'2.4rem',fontWeight:300,color:'var(--gold)',lineHeight:1}}>{n}</div>
+                <div style={{fontSize:'0.75rem',color:'var(--muted)',marginTop:'0.3rem'}}>{l}</div>
+              </div>
+            ))}
+          </div>
+          <a href="#work" className="btn-text">See my work →</a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Skills() {
+  const skills = [
+    { icon:'⌨', name:'Languages', desc:'Comfortable across multiple paradigms — scripting, systems, web, and data.', tags:['Python','Go','C/C++','SQL','HTML/CSS'] },
+    { icon:'⚙', name:'Frameworks', desc:'Building APIs, web apps, and full-stack systems with modern frameworks.', tags:['Flask','FastAPI','React','Node.js'] },
+    { icon:'◈', name:'Machine Learning', desc:'Applying ML models and NLP to real-world classification and prediction tasks.', tags:['LightGBM','Ridge Regression','NLP','Feature Engineering'] },
+    { icon:'☁', name:'Cloud & DevOps', desc:'AWS-certified with hands-on containerisation and version control experience.', tags:['AWS','Docker','Git'] },
+    { icon:'◎', name:'CS Fundamentals', desc:'Solid foundations across CS theory and applied software engineering.', tags:['DSA','OOP','REST APIs','DBMS','OS'] },
+    { icon:'⬡', name:'Data & Analytics', desc:'Experience in big data, analytics pipelines, and data-driven systems.', tags:['Big Data','Data Science','Cloud Computing'] },
+  ];
+  return (
+    <section id="skills" style={{background:'var(--bg)'}}>
+      <span className="section-num">02</span>
+      <div className="reveal">
+        <div className="section-eyebrow"><span className="eyebrow-line"/><span className="eyebrow-text">Skills</span></div>
+        <h2 className="section-title">What I <em>bring to the table</em></h2>
+      </div>
+      <div className="reveal" style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(260px,1fr))',gap:'1px',background:'var(--border)'}}>
+        {skills.map(s => (
+          <div key={s.name} className="skill-card">
+            <div className="top-bar"/>
+            <span style={{fontSize:'1.4rem',marginBottom:'1rem',display:'block'}}>{s.icon}</span>
+            <div style={{fontFamily:'var(--ff-display)',fontSize:'1.25rem',fontWeight:400,color:'var(--text)',marginBottom:'0.5rem'}}>{s.name}</div>
+            <p style={{fontSize:'0.85rem',color:'var(--muted)',lineHeight:1.65,marginBottom:'1rem'}}>{s.desc}</p>
+            <div style={{display:'flex',flexWrap:'wrap',gap:'0.4rem'}}>
+              {s.tags.map(t => <span key={t} className="skill-tag">{t}</span>)}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Projects() {
+  const projects = [
+    { num:'01', cat:'Systems / Networking', name:'DisasterNet', desc:'An offline emergency messaging system using mDNS to discover nearby devices automatically and enable peer-to-peer communication without internet — built in Go.', techs:['Go','mDNS','P2P Networking'], link:'https://github.com/meh2023' },
+    { num:'02', cat:'Machine Learning / NLP', name:'Fake News Detection', desc:'A machine learning model classifying news as real or fake using NLP preprocessing techniques, served through a Flask web interface.', techs:['Python','Flask','NLP','ML'], link:'https://github.com/meh2023' },
+    { num:'03', cat:'Data Science', name:'Stock Price Prediction', desc:'Analyzed historical stock data to predict short-term price trends using regression models with feature engineering and standard evaluation metrics.', techs:['Python','Regression','Data Analysis'], link:'https://github.com/meh2023' },
+    { num:'04', cat:'Coming Soon', name:'Your Next Project', desc:'Placeholder — add your next project here when ready.', techs:['TBD'], link:null, placeholder:true },
+  ];
+  return (
+    <section id="work" style={{background:'var(--bg2)'}}>
+      <span className="section-num">03</span>
+      <div className="reveal">
+        <div className="section-eyebrow"><span className="eyebrow-line"/><span className="eyebrow-text">Selected Work</span></div>
+        <h2 className="section-title">Projects I'm <em>proud of</em></h2>
+      </div>
+      <div>
+        {projects.map(p => (
+          <div key={p.num} className="project-row reveal" style={{opacity: p.placeholder ? 0.35 : 1, pointerEvents: p.placeholder ? 'none' : 'auto'}}
+            onClick={() => p.link && window.open(p.link,'_blank')}>
+            <div className="sweep"/>
+            <div className="project-num">{p.num}</div>
+            <div>
+              <div style={{fontSize:'0.7rem',letterSpacing:'0.14em',textTransform:'uppercase',color:'var(--gold)',marginBottom:'0.4rem'}}>{p.cat}</div>
+              <div style={{fontFamily:'var(--ff-display)',fontSize:'1.55rem',fontWeight:400,color:'var(--text)',marginBottom:'0.5rem'}}>{p.name}</div>
+              <p style={{fontSize:'0.88rem',color:'var(--muted)',maxWidth:520,lineHeight:1.7}}>{p.desc}</p>
+              <div style={{display:'flex',flexWrap:'wrap',gap:'0.4rem',marginTop:'0.8rem'}}>
+                {p.techs.map(t => <span key={t} className="skill-tag">{t}</span>)}
+              </div>
+            </div>
+            <div className="project-arrow">↗</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Contact() {
+  const [form, setForm] = useState({name:'',email:'',message:''});
+  const [sent, setSent] = useState(false);
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    window.location.href = `mailto:mehboob.imtiaz@gmail.com?subject=Portfolio Contact from ${form.name}&body=${encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`)}`;
+    setSent(true);
+  };
+  return (
+    <section id="contact" style={{background:'var(--bg)'}}>
+      <span className="section-num">04</span>
+      <div className="reveal">
+        <div className="section-eyebrow"><span className="eyebrow-line"/><span className="eyebrow-text">Contact</span></div>
+        <h2 className="section-title">Let's <em>work together</em></h2>
+        <p style={{color:'var(--muted)',maxWidth:480,marginBottom:'3rem',fontWeight:300}}>Have a project in mind or just want to connect? I'm always open to interesting conversations and new opportunities.</p>
+      </div>
+      <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(280px,1fr))',gap:'4rem'}}>
+        <form className="reveal" onSubmit={handleSubmit} style={{display:'flex',flexDirection:'column',gap:'1rem'}}>
+          <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'1rem'}}>
+            <div>
+              <label style={{fontSize:'0.72rem',color:'var(--muted)',letterSpacing:'0.1em',textTransform:'uppercase',display:'block',marginBottom:'0.4rem'}}>Name</label>
+              <input required className="contact-input" value={form.name} onChange={e=>setForm(f=>({...f,name:e.target.value}))} placeholder="Jane Smith"/>
+            </div>
+            <div>
+              <label style={{fontSize:'0.72rem',color:'var(--muted)',letterSpacing:'0.1em',textTransform:'uppercase',display:'block',marginBottom:'0.4rem'}}>Email</label>
+              <input required type="email" className="contact-input" value={form.email} onChange={e=>setForm(f=>({...f,email:e.target.value}))} placeholder="jane@example.com"/>
+            </div>
+          </div>
+          <div>
+            <label style={{fontSize:'0.72rem',color:'var(--muted)',letterSpacing:'0.1em',textTransform:'uppercase',display:'block',marginBottom:'0.4rem'}}>Message</label>
+            <textarea required rows={5} className="contact-input" value={form.message} onChange={e=>setForm(f=>({...f,message:e.target.value}))} placeholder="Tell me about your project..." style={{resize:'none'}}/>
+          </div>
+          <button type="submit" className="btn-gold" style={{alignSelf:'flex-start'}}>
+            {sent ? 'Opening mail app...' : 'Send Message →'}
+          </button>
+        </form>
+        <div className="reveal" style={{display:'flex',flexDirection:'column',gap:'1rem',justifyContent:'center'}}>
+          {[
+            {icon:'✉', label:'mehboob.imtiaz@gmail.com', href:'mailto:mehboob.imtiaz@gmail.com'},
+            {icon:'in', label:'linkedin.com/in/mehboob-imtiaz', href:'https://linkedin.com/in/mehboob-imtiaz'},
+            {icon:'</>', label:'github.com/meh2023', href:'https://github.com/meh2023'},
+          ].map(l => (
+            <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="contact-link">
+              <span style={{color:'var(--gold)',fontWeight:500,minWidth:24,textAlign:'center'}}>{l.icon}</span>
+              {l.label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer>
+      <div style={{fontFamily:'var(--ff-display)',fontSize:'1.25rem',fontWeight:300,color:'var(--muted)'}}>
+        M<em style={{color:'var(--gold)',fontStyle:'italic'}}>.</em>Imtiaz
+      </div>
+      <div style={{fontSize:'0.78rem',color:'var(--subtle)'}}>© 2026 Mehboob Imtiaz. All rights reserved.</div>
+      <div className="footer-links">
+        <a href="mailto:mehboob.imtiaz@gmail.com">Email</a>
+        <a href="https://linkedin.com/in/mehboob-imtiaz" target="_blank">LinkedIn</a>
+        <a href="https://github.com/meh2023" target="_blank">GitHub</a>
+      </div>
+    </footer>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <Navbar/>
+      <main>
+        <Hero/>
+        <About/>
+        <Skills/>
+        <Projects/>
+        <Contact/>
+      </main>
+      <Footer/>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>
